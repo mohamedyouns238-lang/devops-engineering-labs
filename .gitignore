@@ -1,0 +1,9 @@
+node_modules/
+.aws-sam/
+*.log
+jaeger*/
+.terraform/
+*.tfstate*
+*.tfvars
+*.key
+*.crt

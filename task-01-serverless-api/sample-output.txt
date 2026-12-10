@@ -1,0 +1,7 @@
+01-create-valid.json     -> 201 {"userId":"u1","orderId":"o-100","item":"keyboard","quantity":2,"createdAt":"2026-12-10T19:32:32.685Z"}
+02-create-duplicate.json -> 409 {"error":"order already exists"}
+03-create-invalid.json   -> 400 {"error":"validation failed","details":["item: non-empty string, max 100","quantity: integer 1-1000"]}
+04-create-bad-json.json  -> 400 {"error":"body is not valid JSON"}
+05-read-existing.json    -> 200 {"userId":"u1","orderId":"o-100","item":"keyboard","quantity":2,"createdAt":"2026-12-10T19:32:32.685Z"}
+06-read-missing.json     -> 404 {"error":"order not found"}
+07-list.json             -> 200 {"orders":[{"userId":"u1","orderId":"o-100","item":"keyboard","quantity":2,"createdAt":"2026-12-10T19:32:32.685Z"}]}

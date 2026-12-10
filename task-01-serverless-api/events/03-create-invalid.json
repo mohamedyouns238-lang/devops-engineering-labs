@@ -1,0 +1,7 @@
+{
+  "httpMethod": "POST",
+  "pathParameters": {
+    "userId": "u1"
+  },
+  "body": "{\"orderId\": \"o-101\", \"item\": \"\", \"quantity\": 0}"
+}

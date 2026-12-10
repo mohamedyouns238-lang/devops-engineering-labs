@@ -1,0 +1,8 @@
+{
+  "httpMethod": "GET",
+  "pathParameters": {
+    "userId": "u1",
+    "orderId": "o-100"
+  },
+  "body": null
+}

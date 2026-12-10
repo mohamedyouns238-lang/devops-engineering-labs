@@ -1,0 +1,15 @@
+{
+  "name": "serverless-orders-api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/unit.test.js",
+    "test:integration": "node --test tests/integration.test.js",
+    "create-table": "node scripts/create-table.js",
+    "invoke": "node scripts/invoke.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1188.0",
+    "@aws-sdk/lib-dynamodb": "^3.1188.0"
+  }
+}
