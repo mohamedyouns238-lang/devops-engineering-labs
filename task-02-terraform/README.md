@@ -9,7 +9,7 @@ terraform validate
 terraform test        # every run uses command = plan with a mocked provider
 ```
 
-No AWS credentials are needed. Test output is produced by the `Task 2` GitHub Actions workflow (see the Actions tab and its `terraform-test-output` artifact).
+No AWS credentials are needed. Output of a passing run: [test-output.txt](test-output.txt). It is produced by the `Task 2` GitHub Actions workflow (see the Actions tab and its `terraform-test-output` artifact).
 
 - Diagram: [docs/architecture.md](docs/architecture.md)
 - Remote state: [docs/remote-state.md](docs/remote-state.md)

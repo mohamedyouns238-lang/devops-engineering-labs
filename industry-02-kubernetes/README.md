@@ -22,4 +22,6 @@ For HTTPS: `kubectl -n ingress-nginx port-forward svc/ingress-nginx-controller 8
 `curl -k --resolve shop.local:8443:127.0.0.1 https://shop.local:8443/api/`
 
 ## Evidence
+[evidence.txt](evidence.txt), from [this run](https://github.com/mohamedyouns238-lang/devops-engineering-labs/actions/runs/48631478341).
+
 The `Industry 2` GitHub Actions workflow deploys to a throwaway kind cluster, runs `verify.sh` and calls the ingress. Download the `kubernetes-evidence` artifact from a successful run.

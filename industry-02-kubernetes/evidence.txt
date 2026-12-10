@@ -1,0 +1,3 @@
+PASS: api -> db allowed
+PASS: web -> db blocked
+PASS: other pod -> db blocked

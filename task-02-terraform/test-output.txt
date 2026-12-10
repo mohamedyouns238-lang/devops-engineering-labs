@@ -1,0 +1,11 @@
+tests/database.tftest.hcl... in progress
+  run "database_is_private_and_encrypted"... pass
+  run "only_app_tier_reaches_database"... pass
+tests/database.tftest.hcl... tearing down
+tests/database.tftest.hcl... pass
+tests/network.tftest.hcl... in progress
+  run "two_az_layout"... pass
+  run "rejects_open_ingress"... pass
+tests/network.tftest.hcl... tearing down
+tests/network.tftest.hcl... pass
+Success! 4 passed, 0 failed.
