@@ -1,0 +1,39 @@
+name: Industry 3 - EKS capstone (manual, billable)
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [deploy, teardown]
+        required: true
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency: capstone
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.11.4
+          terraform_wrapper: false
+      - name: Run
+        env:
+          TF_STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
+          ACTION: ${{ inputs.action }}
+        run: |
+          # The runner's own address is the only one allowed to reach the cluster API.
+          export ADMIN_CIDR="$(curl -sSf https://checkip.amazonaws.com)/32"
+          bash "industry-03-eks-capstone/scripts/$ACTION.sh"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capstone-evidence
+          path: industry-03-eks-capstone/evidence/
