@@ -1,0 +1,39 @@
+name: Industry 2 - Kubernetes on kind
+on:
+  push:
+    paths: ["industry-02-kubernetes/**", ".github/workflows/industry-02-kubernetes.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy-and-verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: industry-02-kubernetes
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+        with:
+          version: v0.29.0
+      - run: |
+          kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.12.1/deploy/static/provider/kind/deploy.yaml
+          kubectl label node --all ingress-ready=true --overwrite
+          kubectl -n ingress-nginx rollout status deploy/ingress-nginx-controller --timeout=300s
+      - run: bash scripts/secrets.sh
+      - run: kubectl apply -f k8s/
+      - run: for d in db api web; do kubectl -n shop rollout status deploy/$d --timeout=300s; done
+      - name: Network policy test
+        run: bash scripts/verify.sh | tee evidence.txt
+      - name: HTTPS through the ingress
+        run: |
+          kubectl -n ingress-nginx port-forward svc/ingress-nginx-controller 8443:443 &
+          sleep 5
+          curl -ksSf --retry 10 --retry-all-errors --resolve shop.local:8443:127.0.0.1 https://shop.local:8443/api/ | tee -a evidence.txt
+      - if: failure()
+        run: kubectl -n shop get pods -o wide; kubectl -n shop describe pods; kubectl -n shop get events
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kubernetes-evidence
+          path: industry-02-kubernetes/evidence.txt

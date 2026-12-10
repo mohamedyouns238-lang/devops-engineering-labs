@@ -1,0 +1,41 @@
+# The Secret "db-credentials" is created by scripts/secrets.sh, never committed.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: db, namespace: shop }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: db } }
+  template:
+    metadata: { labels: { app: db } }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 70, runAsGroup: 70, fsGroup: 70 }
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports: [{ containerPort: 5432 }]
+          env:
+            - { name: PGDATA, value: /var/lib/postgresql/data/pgdata }
+          envFrom: [{ secretRef: { name: db-credentials } }]
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 384Mi }
+          readinessProbe:
+            exec: { command: [pg_isready, -h, 127.0.0.1] }
+            periodSeconds: 5
+          livenessProbe:
+            exec: { command: [pg_isready, -h, 127.0.0.1] }
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          securityContext: { allowPrivilegeEscalation: false, capabilities: { drop: [ALL] } }
+          volumeMounts: [{ name: data, mountPath: /var/lib/postgresql/data }]
+      volumes:
+        - { name: data, emptyDir: {} } # lab only: data is lost with the pod
+---
+apiVersion: v1
+kind: Service
+metadata: { name: db, namespace: shop }
+spec:
+  selector: { app: db }
+  ports: [{ port: 5432 }]
