@@ -1,1 +1,14 @@
-# devops-engineering-labs
+# Cloud and DevOps Engineering Internship Tasks
+
+Each task is in its own folder with its own README.
+
+| Task | Folder | Status |
+|---|---|---|
+| 1. Serverless API and NoSQL | [task-01-serverless-api](task-01-serverless-api) | Unit tests pass; storage tested against moto; SAM template validates. `sam local` and DynamoDB Local not run |
+| 2. Terraform | [task-02-terraform](task-02-terraform) | checkov scanned; `terraform test` runs in GitHub Actions (not yet run) |
+| 3. Load testing | [task-03-load-testing](task-03-load-testing) | Run, with before/after results |
+| 4. Backup and DR | [task-04-backup-dr](task-04-backup-dr) | Run, with output |
+| 5. Distributed tracing | [task-05-distributed-tracing](task-05-distributed-tracing) | Run, with screenshots |
+| Industry 1. Secure CI/CD | [industry-01-iac-pipeline](industry-01-iac-pipeline) | Secret detection shown locally; pipeline not yet run; plan/apply need AWS |
+| Industry 2. Kubernetes | [industry-02-kubernetes](industry-02-kubernetes) | Manifests written; cluster test runs in GitHub Actions (not yet run) |
+| Industry 3. EKS capstone | [industry-03-eks-capstone](industry-03-eks-capstone) | Code only; needs a paid AWS account |
