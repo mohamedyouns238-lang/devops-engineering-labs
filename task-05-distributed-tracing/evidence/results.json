@@ -1,0 +1,622 @@
+{
+  "summary": [
+    {
+      "scenario": "healthy /checkout",
+      "requests": 10,
+      "failed": 0,
+      "median_ms": 62,
+      "example_trace_id": "f75e965ee7c7d87d79a00cd27bf703cb"
+    },
+    {
+      "scenario": "healthy /products",
+      "requests": 10,
+      "failed": 0,
+      "median_ms": 24,
+      "example_trace_id": "c3c7c81f2c72568933c63bb86951e0ed"
+    },
+    {
+      "scenario": "delay /checkout",
+      "requests": 10,
+      "failed": 0,
+      "median_ms": 1530,
+      "example_trace_id": "08ea2f92b2dbfff3e00040b4fade5d50"
+    },
+    {
+      "scenario": "delay /products",
+      "requests": 10,
+      "failed": 0,
+      "median_ms": 24,
+      "example_trace_id": "2d575dd80b85369a92b6c9682d0ce768"
+    },
+    {
+      "scenario": "error /checkout",
+      "requests": 10,
+      "failed": 10,
+      "median_ms": 44,
+      "example_trace_id": "333b0d2c836bcdc6513eb9c2ae53c8f8"
+    },
+    {
+      "scenario": "error /products",
+      "requests": 10,
+      "failed": 0,
+      "median_ms": 24,
+      "example_trace_id": "513a4016793debf93c8ca8295f8d0234"
+    },
+    {
+      "scenario": "recovered /checkout",
+      "requests": 10,
+      "failed": 0,
+      "median_ms": 60,
+      "example_trace_id": "9d99502201da71646759a7f6839b17ca"
+    },
+    {
+      "scenario": "recovered /products",
+      "requests": 10,
+      "failed": 0,
+      "median_ms": 24,
+      "example_trace_id": "dbb916bea3a2868d4689487d058c4dc1"
+    }
+  ],
+  "requests": [
+    {
+      "phase": "healthy",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 88,
+      "traceId": "beb20ac7f5a98226b90a1de4d1501f3b"
+    },
+    {
+      "phase": "healthy",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 65,
+      "traceId": "4fdf9d433d19862d957ac3cf2ba6d907"
+    },
+    {
+      "phase": "healthy",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 62,
+      "traceId": "29fa4760388db1c4646b4cea0b9fdcae"
+    },
+    {
+      "phase": "healthy",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 63,
+      "traceId": "08a4192b4b0ab52734bd06ee23547cb9"
+    },
+    {
+      "phase": "healthy",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 61,
+      "traceId": "6bf2772419699c084453926d5d51c000"
+    },
+    {
+      "phase": "healthy",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 61,
+      "traceId": "e42b6c45246f966fb5bd50eb7d778fd9"
+    },
+    {
+      "phase": "healthy",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 60,
+      "traceId": "87cfa077f0c1643681297bb48986be2c"
+    },
+    {
+      "phase": "healthy",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 61,
+      "traceId": "50875acd5f34acd49232853bf0c17a7b"
+    },
+    {
+      "phase": "healthy",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 62,
+      "traceId": "39a79d42b3ff27d8a3dc3453412a12a2"
+    },
+    {
+      "phase": "healthy",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 60,
+      "traceId": "f75e965ee7c7d87d79a00cd27bf703cb"
+    },
+    {
+      "phase": "healthy",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "86ce93d045985c647bb15771feded581"
+    },
+    {
+      "phase": "healthy",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "adb202aea4a28224ea68bdc698e725ac"
+    },
+    {
+      "phase": "healthy",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "a109fa4182504c0938135636fb713482"
+    },
+    {
+      "phase": "healthy",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "9f7528cb73fb75dce1f6f01afaeecad1"
+    },
+    {
+      "phase": "healthy",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "9bf3103033ef26ebeee49c8d71bb7d59"
+    },
+    {
+      "phase": "healthy",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "ad2c5660d9b8747ccfc907761eaea211"
+    },
+    {
+      "phase": "healthy",
+      "route": "/products",
+      "status": 200,
+      "ms": 23,
+      "traceId": "408ce2572ae6a161ddb7cd6f1a6b57da"
+    },
+    {
+      "phase": "healthy",
+      "route": "/products",
+      "status": 200,
+      "ms": 23,
+      "traceId": "3563f9204240a5e97cce2817280e8c2d"
+    },
+    {
+      "phase": "healthy",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "f9b3cb1a72945cb8204301569fdbf59a"
+    },
+    {
+      "phase": "healthy",
+      "route": "/products",
+      "status": 200,
+      "ms": 23,
+      "traceId": "c3c7c81f2c72568933c63bb86951e0ed"
+    },
+    {
+      "phase": "delay",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 1530,
+      "traceId": "0d1e127682939e838a89680a637d96d6"
+    },
+    {
+      "phase": "delay",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 1529,
+      "traceId": "c6e4893fd4167261a8a2f97465a48632"
+    },
+    {
+      "phase": "delay",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 1530,
+      "traceId": "168152881c242d6d64e500dcb0df7590"
+    },
+    {
+      "phase": "delay",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 1531,
+      "traceId": "b51d8e0da66dbc96281132762396135b"
+    },
+    {
+      "phase": "delay",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 1531,
+      "traceId": "63e2f446b5c653c46d46377603988bb6"
+    },
+    {
+      "phase": "delay",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 1530,
+      "traceId": "a90113bc0b66f91347a499cb5922782b"
+    },
+    {
+      "phase": "delay",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 1531,
+      "traceId": "f2b2363253aa0f8f4bea35d5d5aead9b"
+    },
+    {
+      "phase": "delay",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 1530,
+      "traceId": "21acf91747fbeaf1c2ac95497e76f9f6"
+    },
+    {
+      "phase": "delay",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 1532,
+      "traceId": "aa21a55e936e63a056a518df79b1b978"
+    },
+    {
+      "phase": "delay",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 1530,
+      "traceId": "08ea2f92b2dbfff3e00040b4fade5d50"
+    },
+    {
+      "phase": "delay",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "0e19967deb44f93919844ff9b1b2fc86"
+    },
+    {
+      "phase": "delay",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "fc84f02f9e628cc1007674c5b6b1b651"
+    },
+    {
+      "phase": "delay",
+      "route": "/products",
+      "status": 200,
+      "ms": 25,
+      "traceId": "688ef1ba6731a6299c4afd2789373ee4"
+    },
+    {
+      "phase": "delay",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "a8e1d9a9e423bc3d170016b7c6971c6b"
+    },
+    {
+      "phase": "delay",
+      "route": "/products",
+      "status": 200,
+      "ms": 23,
+      "traceId": "9370a0ee72c8817ca39550845ac82b17"
+    },
+    {
+      "phase": "delay",
+      "route": "/products",
+      "status": 200,
+      "ms": 22,
+      "traceId": "a9d3e9581d99eeb09834ee58d67730a7"
+    },
+    {
+      "phase": "delay",
+      "route": "/products",
+      "status": 200,
+      "ms": 23,
+      "traceId": "d7b006df73188db9b68c36249eeeaab6"
+    },
+    {
+      "phase": "delay",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "7eed7cf297738abc5f512d6d0dd8218b"
+    },
+    {
+      "phase": "delay",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "be8b26ef456f9c2d6eb91d32eef2203d"
+    },
+    {
+      "phase": "delay",
+      "route": "/products",
+      "status": 200,
+      "ms": 23,
+      "traceId": "2d575dd80b85369a92b6c9682d0ce768"
+    },
+    {
+      "phase": "error",
+      "route": "/checkout",
+      "status": 502,
+      "ms": 44,
+      "traceId": "a92fbc5ac8959d962bca5294f7456628"
+    },
+    {
+      "phase": "error",
+      "route": "/checkout",
+      "status": 502,
+      "ms": 43,
+      "traceId": "d8c4070820c3eaff911780d2e334a0a5"
+    },
+    {
+      "phase": "error",
+      "route": "/checkout",
+      "status": 502,
+      "ms": 44,
+      "traceId": "1589fe55f7ca5141a5c2308fbda0c5df"
+    },
+    {
+      "phase": "error",
+      "route": "/checkout",
+      "status": 502,
+      "ms": 43,
+      "traceId": "07b4e363da15e992e8d27a6a6546e4af"
+    },
+    {
+      "phase": "error",
+      "route": "/checkout",
+      "status": 502,
+      "ms": 44,
+      "traceId": "ad76b982d737dfb7b2f049917c588a33"
+    },
+    {
+      "phase": "error",
+      "route": "/checkout",
+      "status": 502,
+      "ms": 44,
+      "traceId": "bf1c039670c9ad8fecbd20464b21e9ae"
+    },
+    {
+      "phase": "error",
+      "route": "/checkout",
+      "status": 502,
+      "ms": 45,
+      "traceId": "313885a2adad15c8e13c9efbb46ac7f1"
+    },
+    {
+      "phase": "error",
+      "route": "/checkout",
+      "status": 502,
+      "ms": 44,
+      "traceId": "9a8db43d61f4b32b99d192c5164f15dc"
+    },
+    {
+      "phase": "error",
+      "route": "/checkout",
+      "status": 502,
+      "ms": 44,
+      "traceId": "b90828796ac802490677afabce9e1744"
+    },
+    {
+      "phase": "error",
+      "route": "/checkout",
+      "status": 502,
+      "ms": 44,
+      "traceId": "333b0d2c836bcdc6513eb9c2ae53c8f8"
+    },
+    {
+      "phase": "error",
+      "route": "/products",
+      "status": 200,
+      "ms": 23,
+      "traceId": "f396f7f486c568c6e8b5193bcc09bb44"
+    },
+    {
+      "phase": "error",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "3bed757988510d1919c6455452b9b386"
+    },
+    {
+      "phase": "error",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "df9487449e30c275db2b79352f7fd4d4"
+    },
+    {
+      "phase": "error",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "f08d0a4abb5e27a54c01240ff971241c"
+    },
+    {
+      "phase": "error",
+      "route": "/products",
+      "status": 200,
+      "ms": 23,
+      "traceId": "503e45c1c30811d98176b62407fe5e8b"
+    },
+    {
+      "phase": "error",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "411f91b27bfd6d1c3fceba0ae93c035a"
+    },
+    {
+      "phase": "error",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "b8bd44fcd7aca24a758166354b8b23d3"
+    },
+    {
+      "phase": "error",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "38c084bd47ece9dfdd9da145732d71d2"
+    },
+    {
+      "phase": "error",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "a36b43160fcbf2c1b743b237e38624b6"
+    },
+    {
+      "phase": "error",
+      "route": "/products",
+      "status": 200,
+      "ms": 25,
+      "traceId": "513a4016793debf93c8ca8295f8d0234"
+    },
+    {
+      "phase": "recovered",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 59,
+      "traceId": "7679452357c6c3d01ffde67c9d37bfaa"
+    },
+    {
+      "phase": "recovered",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 60,
+      "traceId": "39ad5042d4b35bb7eeb4260780cdd775"
+    },
+    {
+      "phase": "recovered",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 60,
+      "traceId": "1df514a7cfefc2cc602999648d404045"
+    },
+    {
+      "phase": "recovered",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 59,
+      "traceId": "f98c7bbb5163b0f48195fa52371385cf"
+    },
+    {
+      "phase": "recovered",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 60,
+      "traceId": "03896c8350b1a1d53ddd0add297e5a88"
+    },
+    {
+      "phase": "recovered",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 60,
+      "traceId": "ebb44c518d58abad279ca482b65f0c39"
+    },
+    {
+      "phase": "recovered",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 59,
+      "traceId": "d256168dd8a17c40ec791bcd1931ca5b"
+    },
+    {
+      "phase": "recovered",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 59,
+      "traceId": "a852118c13853a7e4d17afeddc5aeb05"
+    },
+    {
+      "phase": "recovered",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 60,
+      "traceId": "c5d586ed78ab9cd95b0b5bcc899edf54"
+    },
+    {
+      "phase": "recovered",
+      "route": "/checkout",
+      "status": 200,
+      "ms": 59,
+      "traceId": "9d99502201da71646759a7f6839b17ca"
+    },
+    {
+      "phase": "recovered",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "c5a05cd464c06776bbdc6d143306c06b"
+    },
+    {
+      "phase": "recovered",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "f4a816767809f00a146acf31e2fc211d"
+    },
+    {
+      "phase": "recovered",
+      "route": "/products",
+      "status": 200,
+      "ms": 23,
+      "traceId": "2e55811d20f6fb82bb5b0d6bceb286aa"
+    },
+    {
+      "phase": "recovered",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "b13a8a0d8665508dcc0335f62052aed4"
+    },
+    {
+      "phase": "recovered",
+      "route": "/products",
+      "status": 200,
+      "ms": 25,
+      "traceId": "bcba5ea162baccf2af426ee265dec350"
+    },
+    {
+      "phase": "recovered",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "69c167f8f3103c0cc22880b108fac673"
+    },
+    {
+      "phase": "recovered",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "03bc7b16de91b7b0bd56bac0105dece7"
+    },
+    {
+      "phase": "recovered",
+      "route": "/products",
+      "status": 200,
+      "ms": 25,
+      "traceId": "8e4d197b0b35c027b71a3a6455f7e7d3"
+    },
+    {
+      "phase": "recovered",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "1b10f738b7cc0396f5b1a2b2af10d9da"
+    },
+    {
+      "phase": "recovered",
+      "route": "/products",
+      "status": 200,
+      "ms": 24,
+      "traceId": "dbb916bea3a2868d4689487d058c4dc1"
+    }
+  ]
+}

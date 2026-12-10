@@ -1,0 +1,26 @@
+{
+  "name": "distributed-tracing-lab",
+  "version": "1.0.0",
+  "description": "Distributed tracing across two services with OpenTelemetry and Jaeger",
+  "scripts": {
+    "gateway": "node -r ./tracing.js gateway.js",
+    "backend": "node -r ./tracing.js backend.js",
+    "fault": "node scripts/fault.js",
+    "scenario": "node scripts/scenario.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.302.0",
+    "@opentelemetry/instrumentation-express": "^0.74.1",
+    "@opentelemetry/instrumentation-http": "^0.302.0",
+    "@opentelemetry/instrumentation-undici": "^0.36.1",
+    "@opentelemetry/resources": "^3.1.2",
+    "@opentelemetry/sdk-node": "^0.302.0",
+    "express": "^5.3.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}
