@@ -1,0 +1,11 @@
+Finding:     ...ws_access_key_id = "REDACTED
+Secret:      REDACTED
+RuleID:      aws-access-token
+Entropy:     3.541446
+File:        /tmp/tmp.XL9zBeuyDJ/leak.tf
+Line:        1
+Fingerprint: /tmp/tmp.XL9zBeuyDJ/leak.tf:aws-access-token:1
+
+9:34PM INF scanned ~43 bytes (43 bytes) in 4.08ms
+9:34PM WRN leaks found: 1
+Blocked as expected (gitleaks exit code is non-zero).

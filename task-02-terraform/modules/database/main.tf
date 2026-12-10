@@ -57,6 +57,10 @@ resource "aws_db_parameter_group" "this" {
   family      = "postgres16"
 
   parameter {
+    name  = "rds.force_ssl"
+    value = "1"
+  }
+  parameter {
     name  = "log_statement"
     value = "ddl"
   }
@@ -80,6 +84,7 @@ resource "aws_iam_role_policy_attachment" "monitoring" {
 }
 
 resource "aws_db_instance" "this" {
+  #checkov:skip=CKV_AWS_354:AWS-managed key is enough for lab Performance Insights data
   #checkov:skip=CKV_AWS_293:Lab must be destroyable; enable deletion protection in production
   identifier             = "${var.name}-db"
   engine                 = "postgres"
