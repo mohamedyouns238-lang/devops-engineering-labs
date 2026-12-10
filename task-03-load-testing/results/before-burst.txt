@@ -1,0 +1,66 @@
+time="2026-12-10T21:35:50+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/14\": request timeout"
+time="2026-12-10T21:35:50+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/1\": request timeout"
+time="2026-12-10T21:35:50+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/44\": request timeout"
+time="2026-12-10T21:35:50+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/47\": request timeout"
+time="2026-12-10T21:35:50+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/38\": request timeout"
+time="2026-12-10T21:35:50+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/10\": request timeout"
+time="2026-12-10T21:35:50+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/26\": request timeout"
+time="2026-12-10T21:35:51+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/13\": request timeout"
+time="2026-12-10T21:35:51+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/49\": request timeout"
+time="2026-12-10T21:35:51+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/35\": request timeout"
+time="2026-12-10T21:35:51+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/18\": request timeout"
+time="2026-12-10T21:35:51+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/21\": request timeout"
+time="2026-12-10T21:35:51+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/33\": request timeout"
+time="2026-12-10T21:35:51+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/39\": request timeout"
+time="2026-12-10T21:35:51+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/14\": request timeout"
+time="2026-12-10T21:35:51+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/46\": request timeout"
+time="2026-12-10T21:35:51+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/30\": request timeout"
+time="2026-12-10T21:35:51+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/11\": request timeout"
+time="2026-12-10T21:35:51+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/8\": request timeout"
+time="2026-12-10T21:35:51+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/31\": request timeout"
+time="2026-12-10T21:35:52+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/36\": request timeout"
+time="2026-12-10T21:35:52+02:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:3000/report/41\": request timeout"
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=99.56%
+
+    http_req_duration
+    ✗ 'p(95)<200' p(95)=341.93ms
+    ✗ 'p(99)<500' p(99)=3.74s
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.43%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 5093   149.789514/s
+    checks_succeeded...: 99.56% 5071 out of 5093
+    checks_failed......: 0.43%  22 out of 5093
+
+    ✗ status is 200
+      ↳  99% — ✓ 5071 / ✗ 22
+
+    HTTP
+    http_req_duration..............: avg=274.56ms med=270.44ms p(90)=310.95ms p(95)=341.93ms p(99)=3.74s max=5s   
+      { expected_response:true }...: avg=254.06ms med=270.36ms p(90)=310.56ms p(95)=340.92ms p(99)=2.29s max=4.93s
+    http_req_failed................: 0.43%  22 out of 5093
+    http_reqs......................: 5093   149.789514/s
+
+    EXECUTION
+    dropped_iterations.............: 96     2.823443/s
+    iteration_duration.............: avg=274.65ms med=270.51ms p(90)=311.11ms p(95)=342.01ms p(99)=3.74s max=5s   
+    iterations.....................: 5093   149.789514/s
+    vus............................: 0      min=0          max=193
+    vus_max........................: 195    min=100        max=195
+
+    NETWORK
+    data_received..................: 1.3 MB 39 kB/s
+    data_sent......................: 401 kB 12 kB/s
+
+
+
+time="2026-12-10T21:36:03+02:00" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
