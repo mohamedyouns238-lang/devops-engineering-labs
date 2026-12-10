@@ -91,6 +91,7 @@ resource "aws_iam_role_policy_attachment" "node" {
 resource "aws_eks_addon" "vpc_cni" {
   cluster_name         = aws_eks_cluster.this.name
   addon_name           = "vpc-cni"
+  resolve_conflicts_on_create = "OVERWRITE"
   configuration_values = jsonencode({ enableNetworkPolicy = "true" })
 }
 
