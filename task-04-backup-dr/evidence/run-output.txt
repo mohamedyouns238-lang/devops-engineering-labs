@@ -1,0 +1,83 @@
+== sample data
+created restic repository 432000ab0c at /tmp/dr-lab.YgczeM/repo
+
+Please note that knowledge of your password is required to access
+the repository. Losing your password means that your data is
+irrecoverably lost.
+== snapshot 1
+no parent snapshot found, will read all files
+
+Files:           2 new,     0 changed,     0 unmodified
+Dirs:            2 new,     0 changed,     0 unmodified
+Added to the repository: 54.096 KiB (4.676 KiB stored)
+
+processed 2 files, 52.654 KiB in 0:00
+snapshot 12ddfcc6 saved
+== snapshot 2 (new data)
+using parent snapshot 12ddfcc6
+
+Files:           0 new,     1 changed,     1 unmodified
+Dirs:            0 new,     1 changed,     1 unmodified
+Added to the repository: 53.718 KiB (4.278 KiB stored)
+
+processed 2 files, 52.665 KiB in 0:00
+snapshot 8048c2ff saved
+== incident: file deleted and config corrupted
+== snapshot 3 (damaged state)
+using parent snapshot 8048c2ff
+
+Files:           0 new,     1 changed,     0 unmodified
+Dirs:            0 new,     2 changed,     0 unmodified
+Added to the repository: 1.095 KiB (850 B stored)
+
+processed 1 files, 10 B in 0:00
+snapshot 8f34c838 saved
+ID        Time                 Host        Tags        Paths                    Size
+------------------------------------------------------------------------------------------
+12ddfcc6  2026-12-10 21:37:58  vm          good        /tmp/dr-lab.YgczeM/data  52.654 KiB
+8048c2ff  2026-12-10 21:38:01  vm                      /tmp/dr-lab.YgczeM/data  52.665 KiB
+8f34c838  2026-12-10 21:38:01  vm                      /tmp/dr-lab.YgczeM/data  10 B
+------------------------------------------------------------------------------------------
+3 snapshots
+== restore the last good version of every file
+restoring snapshot 12ddfcc6 of [/tmp/dr-lab.YgczeM/data] at 2026-12-10 21:37:58.497145748 +0200 EET by root@vm to /tmp/dr-lab.YgczeM/recovery
+Summary: Restored 4 files/dirs (52.654 KiB) in 0:00
+./app/orders.csv: OK
+./config/app.conf: OK
+== integrity and retention
+using temporary cache in /tmp/restic-check-cache-1611790568
+create exclusive lock for repository
+load indexes
+check all packs
+check snapshots, trees and blobs
+[0:00] 100.00%  3 / 3 snapshots
+read all data
+[0:00] 100.00%  6 / 6 packs
+no errors were found
+Applying Policy: keep 3 latest, 7 daily, 4 weekly, 6 monthly snapshots
+keep 3 snapshots:
+ID        Time                 Host        Tags        Reasons                  Paths                    Size
+-------------------------------------------------------------------------------------------------------------------
+12ddfcc6  2026-12-10 21:37:58  vm          good        last snapshot            /tmp/dr-lab.YgczeM/data  52.654 KiB
+                                                       oldest daily snapshot
+                                                       oldest weekly snapshot
+                                                       oldest monthly snapshot
+8048c2ff  2026-12-10 21:38:01  vm                      last snapshot            /tmp/dr-lab.YgczeM/data  52.665 KiB
+8f34c838  2026-12-10 21:38:01  vm                      last snapshot            /tmp/dr-lab.YgczeM/data  10 B
+                                                       daily snapshot
+                                                       weekly snapshot
+                                                       monthly snapshot
+-------------------------------------------------------------------------------------------------------------------
+3 snapshots
+
+using temporary cache in /tmp/restic-check-cache-3227988522
+create exclusive lock for repository
+load indexes
+check all packs
+check snapshots, trees and blobs
+[0:00] 100.00%  3 / 3 snapshots
+no errors were found
+== measured
+restore + checksum time (RTO part): 1.34 s
+age of restored snapshot at incident (RPO): 3 s
+lab folder: /tmp/dr-lab.YgczeM (contains only sample data)
