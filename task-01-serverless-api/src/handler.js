@@ -39,7 +39,7 @@ function createHandler(storage) {
       }
       return reply(405, { error: 'method not allowed' });
     } catch (err) {
-      console.error(err.name, err.message);
+      console.error('Order storage operation failed');
       return reply(500, { error: 'internal error' });
     }
   };

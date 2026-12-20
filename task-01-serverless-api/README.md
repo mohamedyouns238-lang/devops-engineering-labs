@@ -19,7 +19,7 @@ Duplicates are rejected atomically with `attribute_not_exists(PK)`.
 
 ## Run without containers
 ```bash
-npm ci
+# No package installation is needed for the mock adapter.
 npm test            # unit tests, mock storage
 npm run invoke      # sample API Gateway events in events/
 ```

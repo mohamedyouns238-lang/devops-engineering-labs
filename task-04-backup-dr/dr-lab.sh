@@ -2,7 +2,7 @@
 # Encrypted, versioned backup and verified restore with restic. Works only on generated sample data.
 set -euo pipefail
 RESTIC=${RESTIC:-restic}
-LAB=${LAB:-$(mktemp -d /tmp/dr-lab.XXXXXX)}
+LAB=$(mktemp -d /tmp/dr-lab.XXXXXX)
 mkdir -p "$LAB"/{data/config,data/app,recovery}
 
 # The password lives outside the source tree and is never printed.
@@ -27,7 +27,7 @@ incident=$(date +%s)
 echo "== snapshot 3 (damaged state)"; r backup .
 r snapshots
 
-echo "== restore the last good version of every file"
+echo "== restore the checksum-verified baseline (snapshot 1)"
 start=$(date +%s.%N)
 good=$(r snapshots --tag good --json | python3 -c 'import json,sys;print(json.load(sys.stdin)[-1]["short_id"])')
 r restore "$good" --target "$LAB/recovery"
@@ -39,7 +39,19 @@ r check --read-data
 r forget --keep-last 3 --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune
 r check
 
-good_time=$(r snapshots --tag good --json | python3 -c 'import json,sys,datetime as d;t=json.load(sys.stdin)[-1]["time"];print(int(d.datetime.fromisoformat(t[:19]+t[-6:].replace("Z","+00:00")).timestamp()))' 2>/dev/null || echo "$incident")
+# Parse the exact snapshot that was restored. Never substitute the incident time.
+good_time=$(r snapshots "$good" --json | python3 -c '
+import datetime, json, sys
+snapshot, = json.load(sys.stdin)
+stamp = datetime.datetime.fromisoformat(snapshot["time"].replace("Z", "+00:00"))
+if stamp.tzinfo is None:
+    sys.exit("Snapshot time lacks a timezone")
+print(int(stamp.timestamp()))
+')
+if (( good_time > incident )); then
+  echo "Snapshot postdates incident. Check clock settings." >&2
+  exit 1
+fi
 echo "== measured"
 echo "restore + checksum time (RTO part): $(python3 -c "print(round($end-$start,2))") s"
 echo "age of restored snapshot at incident (RPO): $((incident-good_time)) s"

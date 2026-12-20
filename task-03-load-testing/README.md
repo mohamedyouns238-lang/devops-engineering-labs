@@ -11,6 +11,8 @@ bash scripts/run.sh     # Linux; needs Node 20+ and k6. Takes about 5 minutes.
 ## Results
 Measured in a 2-CPU Linux container, with k6 on the same machine. Your numbers will differ.
 
+New runs write to a fresh directory under `/tmp` printed at startup. The runner stops on startup errors and unexpected failures. It allows a threshold failure only for the baseline burst, so the optimized version can still be measured.
+
 See [results/summary.md](results/summary.md). Raw k6 output and per-second CPU, memory and loopback samples are in `results/`.
 
 The smoke test is a closed loop (one user sending as fast as it gets answers), so its request rate differs a lot between versions. The ramp and burst use a fixed arrival rate, so those compare like with like.
